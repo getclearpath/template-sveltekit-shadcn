@@ -1,0 +1,14 @@
+{
+	"placeholders": {
+		"PROJECT_NAME": "My App",
+		"PROJECT_DESCRIPTION": "A new project",
+		"AI_PROVIDER": "anthropic",
+		"AI_MODEL": "claude-sonnet-4-20250514",
+		"GUARDRAILS": {
+			"logging": true,
+			"piiScrubbing": false,
+			"rateLimiting": false,
+			"rateLimit": 60
+		}
+	}
+}
