@@ -36,6 +36,19 @@ export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.session = session;
 	event.locals.user = user;
 
+	// Load user profile from the profiles table
+	if (user) {
+		const { data: profile } = await event.locals.supabase
+			.from('profiles')
+			.select('id, email, full_name, avatar_url, created_at, updated_at')
+			.eq('id', user.id)
+			.single();
+
+		event.locals.profile = profile;
+	} else {
+		event.locals.profile = null;
+	}
+
 	// Protect routes: redirect unauthenticated users to /login
 	const publicPaths = ['/login', '/signup'];
 	const isPublicPath = publicPaths.some((path) => event.url.pathname.startsWith(path));

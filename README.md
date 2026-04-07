@@ -30,6 +30,22 @@ cp .env.example .env
 npm run dev
 ```
 
+## Database Setup
+
+This app uses Supabase for authentication and database. Follow these steps:
+
+1. **Create a Supabase project** at [supabase.com](https://supabase.com)
+2. Copy the project URL and anon key to your `.env` file:
+   ```
+   PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
+3. **Run the initial migration** — either:
+   - Paste `supabase/migrations/001_initial_schema.sql` into the Supabase SQL editor, or
+   - Use the Supabase CLI: `npx supabase db push`
+
+This creates a `profiles` table that automatically syncs with Supabase Auth — every new signup gets a profile row via a database trigger.
+
 ## Project Structure
 
 ```
@@ -45,6 +61,9 @@ src/
     login/             — Login page
     signup/            — Signup page
   hooks.server.ts      — Auth middleware
+supabase/
+  migrations/          — Database migrations
+  config.toml          — Local Supabase config
 ```
 
 ## Next Steps
@@ -52,7 +71,6 @@ src/
 - Edit `src/routes/+page.svelte` to customize the home page
 - Update the AI system prompt in `src/routes/api/ai/+server.ts`
 - Configure guardrails in `src/lib/server/guardrails.ts`
-- Set up your Supabase project and add auth tables
 
 ---
 
